@@ -1,0 +1,4 @@
+name,email,password,day1,day2
+John Doe,john@example.com,9876543210,true,true
+Jane Smith,jane@example.com,1234567890,true,false
+Admin User,admin@veltech.edu.in,password123,true,true

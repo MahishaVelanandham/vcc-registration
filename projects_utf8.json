@@ -1,0 +1,28 @@
+﻿{
+  "status": "success",
+  "result": [
+    {
+      "projectId": "cyber-sentinels-quiz",
+      "projectNumber": "256097434525",
+      "displayName": "cyber-sentinels-quiz",
+      "name": "projects/cyber-sentinels-quiz",
+      "resources": {
+        "hostingSite": "cyber-sentinels-quiz",
+        "realtimeDatabaseInstance": "cyber-sentinels-quiz-default-rtdb"
+      },
+      "state": "ACTIVE",
+      "etag": "1_db6ad71e-d222-42af-a567-67b493c6e9ce"
+    },
+    {
+      "projectId": "vcc-event-registration",
+      "projectNumber": "1088577536033",
+      "displayName": "vcc-event-registration",
+      "name": "projects/vcc-event-registration",
+      "resources": {
+        "hostingSite": "vcc-event-registration"
+      },
+      "state": "ACTIVE",
+      "etag": "1_51bad483-5562-49ae-b122-578dfcc20f39"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/day-selection",
+        "destination": "/day-selection.html"
+      },
+      {
+        "source": "/day1-events",
+        "destination": "/day1-events.html"
+      },
+      {
+        "source": "/day2-events",
+        "destination": "/day2-events.html"
+      },
+      {
+        "source": "/review",
+        "destination": "/review.html"
+      },
+      {
+        "source": "/success",
+        "destination": "/success.html"
+      },
+      {
+        "source": "/member-details",
+        "destination": "/member-details.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

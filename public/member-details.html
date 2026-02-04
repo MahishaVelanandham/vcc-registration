@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Details - Vel Tech CyberCatalyst 2026</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1-1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/cyber.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="cyber-grid"></div>
+    <div class="digital-noise"></div>
+
+    <!-- HUD Elements -->
+    <div class="hud-corner hud-tl">OP: IDENTITY</div>
+    <div class="hud-corner hud-tr">UNIT: CONFIG</div>
+    <div class="hud-corner hud-bl">AUTH: VERIFIED</div>
+    <div class="hud-corner hud-br">NODE: INTEL</div>
+
+    <div class="w-full max-w-2xl relative my-8">
+        <!-- Decorative Corner Accents -->
+        <div class="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-cyan-400 z-10"></div>
+        <div class="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-cyan-400 z-10"></div>
+
+        <div class="cyber-card p-6 md:p-8 relative overflow-hidden">
+            <!-- Background SVG Pattern -->
+            <div class="absolute inset-0 opacity-5 pointer-events-none">
+                <svg width="100%" height="100%">
+                    <pattern id="hex" width="50" height="43.3" patternUnits="userSpaceOnUse"
+                        patternTransform="scale(1)">
+                        <path d="M25 0 L50 14.4 L50 43.3 L25 57.7 L0 43.3 L0 14.4 Z" fill="none" stroke="currentColor"
+                            stroke-width="1" />
+                    </pattern>
+                    <rect width="100%" height="100%" fill="url(#hex)" />
+                </svg>
+            </div>
+
+            <div class="relative z-10">
+                <div class="text-center mb-8">
+                    <h1 class="text-2xl font-bold text-white mb-2 glitch-text">Member Identity</h1>
+                    <p class="text-cyan-400 text-[10px] font-mono tracking-[0.2em] uppercase">Configure Unit Composition
+                    </p>
+                </div>
+
+                <div id="loadingState" class="text-center text-cyan-400 font-mono py-8 animate-pulse">
+                    <p>[ INITIALIZING IDENTITY MODULE... ]</p>
+                </div>
+
+                <form id="memberForm" class="hidden space-y-8">
+                    <!-- Team Selection -->
+                    <div class="flex flex-col items-center justify-center space-y-4 mb-8">
+                        <label class="text-xs font-mono text-cyan-400 uppercase tracking-widest">Select Unit
+                            Size</label>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="radio" name="teamSize" value="1" checked class="hidden peer">
+                                <div
+                                    class="px-6 py-2 border border-cyan-500/30 bg-white/5 text-cyan-100 font-mono text-sm peer-checked:bg-cyan-500/20 peer-checked:border-cyan-400 peer-checked:text-white transition-all">
+                                    01 MEMBER
+                                </div>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="radio" name="teamSize" value="2" class="hidden peer">
+                                <div
+                                    class="px-6 py-2 border border-cyan-500/30 bg-white/5 text-cyan-100 font-mono text-sm peer-checked:bg-cyan-500/20 peer-checked:border-cyan-400 peer-checked:text-white transition-all">
+                                    02 MEMBERS
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Member 1 Details -->
+                        <div id="member1Section" class="space-y-4">
+                            <h2
+                                class="text-xs font-mono text-cyan-300 uppercase tracking-widest pb-2 border-b border-cyan-500/20">
+                                Member 01 (Primary)</h2>
+
+                            <div>
+                                <label class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">Full
+                                    Name</label>
+                                <input type="text" id="m1_name" required
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                    placeholder="Primary Member Name">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">Email
+                                    ID</label>
+                                <input type="email" id="m1_email" readonly
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white/50 bg-white/5 cursor-not-allowed border-dashed"
+                                    placeholder="Loading...">
+                            </div>
+
+                            <div>
+                                <label
+                                    class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">Department</label>
+                                <input type="text" id="m1_dept" required
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                    placeholder="e.g. CSE, IT, CyberSecurity">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">College
+                                    Name</label>
+                                <input type="text" id="m1_college" required
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                    placeholder="Full College/Institute Name">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label
+                                        class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">City</label>
+                                    <input type="text" id="m1_city" required
+                                        class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                        placeholder="City">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">State</label>
+                                    <input type="text" id="m1_state" required
+                                        class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                        placeholder="State">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">WhatsApp
+                                    Number</label>
+                                <input type="text" id="m1_whatsapp" readonly
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white/50 bg-white/5 cursor-not-allowed border-dashed"
+                                    placeholder="Loading...">
+                            </div>
+                        </div>
+
+                        <!-- Member 2 Details (Hidden initially) -->
+                        <div id="member2Section"
+                            class="space-y-4 opacity-30 grayscale transition-all duration-500 pointer-events-none">
+                            <h2
+                                class="text-xs font-mono text-cyan-300 uppercase tracking-widest pb-2 border-b border-cyan-500/20">
+                                Member 02 (Secondary)</h2>
+
+                            <div>
+                                <label class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">Full
+                                    Name</label>
+                                <input type="text" id="m2_name"
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                    placeholder="Secondary Member Name">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">Email
+                                    ID</label>
+                                <input type="email" id="m2_email"
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                    placeholder="Secondary Email ID">
+                            </div>
+
+                            <div>
+                                <label
+                                    class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">Department</label>
+                                <input type="text" id="m2_dept"
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                    placeholder="Department">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">College
+                                    Name</label>
+                                <input type="text" id="m2_college"
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                    placeholder="College/Institute">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label
+                                        class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">City</label>
+                                    <input type="text" id="m2_city"
+                                        class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                        placeholder="City">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">State</label>
+                                    <input type="text" id="m2_state"
+                                        class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                        placeholder="State">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-mono text-cyan-400/70 uppercase mb-1">WhatsApp
+                                    Number</label>
+                                <input type="text" id="m2_whatsapp"
+                                    class="cyber-input w-full px-3 py-2 text-sm text-white focus:outline-none"
+                                    placeholder="WhatsApp Number">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="errorMessage"
+                        class="hidden px-4 py-3 border border-red-500/50 bg-red-500/10 text-red-400 text-xs font-mono uppercase">
+                    </div>
+
+                    <button type="submit" id="submitBtn"
+                        class="cyber-button w-full py-4 text-sm transition-all disabled:opacity-50">
+                        Secure Unit Identity
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/member-details.js?v=2.0"></script>
+</body>
+
+</html>

@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --cyber-black: #020408;
+    --cyber-dark: #05080f;
+    --cyber-glow: #00f2ff;
+    --cyber-glow-muted: rgba(0, 242, 255, 0.4);
+    --cyber-accent: #00f2ff;
+    /* CHANGED FROM PURPLE TO CYAN */
+    --cyber-border: rgba(0, 242, 255, 0.2);
+    --cyber-text: #e2e8f0;
+    --cyber-red: #ff003c;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--cyber-black);
+    color: var(--cyber-text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    animation: page-fade-in 0.8s ease-out;
+}
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Moving Cyber Grid */
+.cyber-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-image:
+        linear-gradient(var(--cyber-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--cyber-border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -2;
+    transform: perspective(500px) rotateX(60deg) translateY(-20%);
+    animation: grid-move 20s linear infinite;
+    mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+}
+
+@media (max-width: 768px) {
+    .cyber-grid {
+        background-size: 40px 40px;
+        animation-duration: 30s;
+        /* Slower for performance */
+        opacity: 0.5;
+    }
+}
+
+
+@keyframes grid-move {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 0 60px;
+    }
+}
+
+/* Floating Digital Noise */
+.digital-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.05;
+    pointer-events: none;
+    background: url('data:image/svg+xml,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+}
+
+/* Neon Scanline Removed */
+.scanline {
+    display: none !important;
+}
+
+/* Scanline move keyframes removed */
+
+/* HUD elements */
+.hud-corner {
+    position: fixed;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: var(--cyber-glow);
+    opacity: 0.4;
+    z-index: 1000;
+    padding: 15px;
+    pointer-events: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hud-tl {
+    top: 0;
+    left: 0;
+    border-left: 2px solid var(--cyber-glow);
+    border-top: 2px solid var(--cyber-glow);
+    width: 100px;
+    height: 100px;
+    mask-image: linear-gradient(135deg, black, transparent 50%);
+}
+
+.hud-tr {
+    top: 0;
+    right: 0;
+    border-right: 2px solid var(--cyber-glow);
+    border-top: 2px solid var(--cyber-glow);
+    width: 100px;
+    height: 100px;
+    text-align: right;
+    mask-image: linear-gradient(225deg, black, transparent 50%);
+}
+
+.hud-bl {
+    bottom: 0;
+    left: 0;
+    border-left: 2px solid var(--cyber-glow);
+    border-bottom: 2px solid var(--cyber-glow);
+    width: 100px;
+    height: 100px;
+    mask-image: linear-gradient(45deg, black, transparent 50%);
+}
+
+.hud-br {
+    bottom: 0;
+    right: 0;
+    border-right: 2px solid var(--cyber-glow);
+    border-bottom: 2px solid var(--cyber-glow);
+    width: 100px;
+    height: 100px;
+    text-align: right;
+    mask-image: linear-gradient(315deg, black, transparent 50%);
+}
+
+/* Improved Card Design */
+.cyber-card {
+    background: rgba(5, 8, 15, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--cyber-border);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 242, 255, 0.02);
+    position: relative;
+    clip-path: polygon(0 20px, 20px 0,
+            calc(100% - 20px) 0, 100% 20px,
+            100% calc(100% - 20px), calc(100% - 20px) 100%,
+            20px 100%, 0 calc(100% - 20px));
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cyber-card:hover {
+    border-color: var(--cyber-glow);
+    box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
+    transform: translateY(-5px) scale(1.01);
+}
+
+.glitch-text {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 1px 0 var(--cyber-red), -1px 0 var(--cyber-glow);
+    animation: text-glitch 4s infinite;
+}
+
+@keyframes text-glitch {
+
+    0%,
+    90%,
+    100% {
+        text-shadow: 1px 0 var(--cyber-red), -1px 0 var(--cyber-glow);
+    }
+
+    92% {
+        text-shadow: 3px 0 var(--cyber-red), -3px 0 var(--cyber-glow);
+        transform: translate(1px, -1px);
+    }
+
+    94% {
+        text-shadow: -2px 0 var(--cyber-red), 2px 0 var(--cyber-glow);
+        transform: translate(-1px, 1px);
+    }
+}
+
+.cyber-input {
+    background: rgba(0, 242, 255, 0.03) !important;
+    border: 1px solid var(--cyber-border) !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    color: var(--cyber-glow) !important;
+    transition: all 0.3s ease;
+}
+
+.cyber-input:focus {
+    background: rgba(0, 242, 255, 0.08) !important;
+    border-color: var(--cyber-glow) !important;
+    box-shadow: 0 0 15px var(--cyber-glow-muted) !important;
+}
+
+.cyber-button {
+    background: rgba(0, 242, 255, 0.1) !important;
+    /* FORCED BACKGROUND */
+    color: var(--cyber-glow) !important;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 4px;
+    border: 2px solid var(--cyber-glow) !important;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    clip-path: polygon(15px 0%, 100% 0%, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0% 100%, 0% 15px);
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2), inset 0 0 10px rgba(0, 242, 255, 0.1);
+}
+
+.cyber-button:hover {
+    background: var(--cyber-glow) !important;
+    color: var(--cyber-black) !important;
+    box-shadow: 0 0 40px var(--cyber-glow), inset 0 0 20px rgba(255, 255, 255, 0.5);
+    letter-spacing: 6px;
+}
+
+/* Diagonal Scanning Bar Removed */
+.cyber-button::after {
+    display: none !important;
+}
+
+/* Button Status Light */
+.cyber-button::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--cyber-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--cyber-glow);
+    margin-right: 10px;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--cyber-glow);
+    box-shadow: 0 0 10px var(--cyber-glow);
+    border-radius: 50%;
+    margin-right: 10px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: scale(1.3);
+    }
+}
+
+/* Classic Cyber Tooltip */
+.cyber-tooltip {
+    background: #0a0f1a;
+    border: 1px solid var(--cyber-glow);
+    padding: 14px;
+    font-size: 11.5px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+    /* White text for maximum clarity */
+    line-height: 1.6;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 242, 255, 0.1);
+    position: relative;
+    width: 300px;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.cyber-tooltip::before {
+    content: '[ TERMINAL_INFO ]';
+    display: block;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: var(--cyber-glow);
+    /* Cyan for the header */
+    border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+    padding-bottom: 4px;
+}
+
+/* Tooltip Animation Class */
+.tooltip-container {
+    transform: translateY(10px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.group:hover .tooltip-container {
+    transform: translateY(0) scale(1);
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* --- Mobile Responsiveness --- */
+
+@media (max-width: 768px) {
+    .hud-corner {
+        font-size: 6px;
+        padding: 5px;
+        width: 60px;
+        height: 60px;
+    }
+
+    .cyber-card {
+        padding: 1.5rem !important;
+        clip-path: polygon(0 15px, 15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px));
+    }
+
+    .glitch-text {
+        letter-spacing: 2px;
+        font-size: 1.25rem;
+    }
+
+    .cyber-button {
+        letter-spacing: 2px;
+        padding: 1rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    .cyber-button:hover {
+        letter-spacing: 3px;
+    }
+
+    /* Tooltip Mobile Behavior (Show below or as overlay) */
+    .tooltip-container {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -40%) scale(0.9) !important;
+        bottom: auto !important;
+        width: 90% !important;
+        max-width: 320px !important;
+    }
+
+    .group:hover .tooltip-container {
+        transform: translate(-50%, -50%) scale(1) !important;
+    }
+
+    .cyber-tooltip {
+        width: 100% !important;
+        font-size: 11px;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), 0 0 20px var(--cyber-glow-muted);
+    }
+
+    .cyber-tooltip::after {
+        content: '[ TAP BACKGROUND TO CLOSE ]';
+        display: block;
+        text-align: center;
+        font-size: 8px;
+        margin-top: 10px;
+        opacity: 0.5;
+        color: var(--cyber-glow);
+    }
+}
+
+
+/* Custom Scrollbar for Cyber Aesthetic */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cyber-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--cyber-border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cyber-glow-muted);
+}

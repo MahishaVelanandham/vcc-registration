@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review - Vel Tech CyberCatalyst 2026</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1-1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/cyber.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+  <div class="cyber-grid"></div>
+  <div class="digital-noise"></div>
+
+
+  <div class="w-full max-w-md relative">
+    <div class="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-cyan-400 z-10"></div>
+    <div class="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-cyan-400 z-10"></div>
+
+    <div class="cyber-card p-8 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5 pointer-events-none">
+        <svg width="100%" height="100%">
+          <pattern id="hex" width="50" height="43.3" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+            <path d="M25 0 L50 14.4 L50 43.3 L25 57.7 L0 43.3 L0 14.4 Z" fill="none" stroke="currentColor"
+              stroke-width="1" />
+          </pattern>
+          <rect width="100%" height="100%" fill="url(#hex)" />
+        </svg>
+      </div>
+
+      <div class="flex justify-center mb-6">
+        <div class="p-3 bg-cyan-500/20 border border-cyan-400/30 animate-pulse">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="#00f2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="loadingState" class="text-center text-cyan-400 font-mono py-8 animate-pulse">
+        <p>[ AUDITING SELECTIONS... ]</p>
+      </div>
+
+      <div id="contentState" class="hidden space-y-8 relative z-10">
+        <div class="text-center">
+          <h1 class="text-2xl font-bold text-white mb-2 glitch-text">Final Audit</h1>
+          <p class="text-cyan-400 text-[10px] font-mono tracking-[0.2em] uppercase flex items-center justify-center">
+            <span class="status-indicator"></span> verify your enrollment
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Day 1 Summary -->
+          <div class="space-y-3">
+            <h2 class="text-[10px] font-mono text-cyan-300 uppercase tracking-widest">[ DAY 1 ENROLLMENT ]</h2>
+            <div class="space-y-2">
+              <div class="px-4 py-2 border-l-2 border-cyan-500/30 bg-white/5">
+                <span class="text-[9px] font-mono text-cyan-100 uppercase">A. Morning</span>
+                <p id="day1Morning" class="text-white text-sm font-medium">—</p>
+              </div>
+              <div class="px-4 py-2 border-l-2 border-cyan-500/30 bg-white/5">
+                <span class="text-[9px] font-mono text-cyan-100 uppercase">B. Afternoon</span>
+                <p id="day1Afternoon" class="text-white text-sm font-medium">—</p>
+              </div>
+              <div class="px-4 py-2 border-l-2 border-cyan-500/30 bg-white/5">
+                <span class="text-[9px] font-mono text-cyan-100 uppercase">C. Evening</span>
+                <p id="day1Evening" class="text-white text-sm font-medium">—</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 2 Summary -->
+          <div id="day2Section" class="hidden space-y-3">
+            <h2 class="text-[10px] font-mono text-cyan-300 uppercase tracking-widest">[ DAY 2 ENROLLMENT ]</h2>
+            <div id="day2CTFContainer" class="hidden px-4 py-3 border-l-2 border-cyan-500/30 bg-white/5">
+              <span class="text-[9px] font-mono text-cyan-100 uppercase">Priority Event</span>
+              <p id="day2CTFDisplay" class="text-white text-sm font-medium">FlagHunt 7.0 (CTF)</p>
+            </div>
+            <div id="day2SlotsContainer" class="hidden space-y-2">
+              <div class="px-4 py-2 border-l-2 border-cyan-500/30 bg-white/5">
+                <span class="text-[9px] font-mono text-cyan-100 uppercase">A. Morning</span>
+                <p id="day2Morning" class="text-white text-sm font-medium">—</p>
+              </div>
+              <div class="px-4 py-2 border-l-2 border-cyan-500/30 bg-white/5">
+                <span class="text-[9px] font-mono text-cyan-100 uppercase">B. Afternoon</span>
+                <p id="day2Afternoon" class="text-white text-sm font-medium">—</p>
+              </div>
+              <div class="px-4 py-2 border-l-2 border-cyan-500/30 bg-white/5">
+                <span class="text-[9px] font-mono text-cyan-100 uppercase">C. Evening</span>
+                <p id="day2Evening" class="text-white text-sm font-medium">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="errorMessage"
+          class="hidden px-4 py-3 border border-red-500/50 bg-red-500/10 text-red-400 text-xs font-mono uppercase">
+        </div>
+
+        <button type="button" id="submitBtn"
+          class="cyber-button w-full py-4 px-4 text-sm transition-all disabled:opacity-50">
+          Confirm & Encrypt Registration
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/review.js?v=2.0"></script>
+</body>
+
+</html>

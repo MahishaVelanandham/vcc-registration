@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Complete - Vel Tech CyberCatalyst 2026</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1-1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/cyber.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+  <div class="cyber-grid"></div>
+  <div class="digital-noise"></div>
+
+
+  <div class="w-full max-w-md relative">
+    <div class="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-cyan-400 z-10"></div>
+    <div class="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-cyan-400 z-10"></div>
+
+    <div class="cyber-card p-8 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5 pointer-events-none">
+        <svg width="100%" height="100%">
+          <pattern id="hex" width="50" height="43.3" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+            <path d="M25 0 L50 14.4 L50 43.3 L25 57.7 L0 43.3 L0 14.4 Z" fill="none" stroke="currentColor"
+              stroke-width="1" />
+          </pattern>
+          <rect width="100%" height="100%" fill="url(#hex)" />
+        </svg>
+      </div>
+
+      <div class="text-center mb-8 relative z-10">
+        <div
+          class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-cyan-500/10 border border-cyan-400/30 mb-6 group">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+            stroke="#00f2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="group-hover:scale-110 transition-transform">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <div class="text-center relative z-10 py-8">
+          <h1 class="text-2xl font-bold text-white mb-2 glitch-text">Access Granted</h1>
+          <p class="text-cyan-400 text-[10px] font-mono tracking-[0.2em] uppercase flex items-center justify-center">
+            <span class="status-indicator"></span> Identity Verified & Slots Secured
+          </p>
+        </div>
+
+        <div id="loadingState" class="text-center text-cyan-400 font-mono py-6 animate-pulse uppercase text-xs">
+          <p>[ VALIDATING ENCRYPTION... ]</p>
+        </div>
+
+        <div id="contentState" class="hidden relative z-10">
+          <div class="text-center pt-6 border-t border-cyan-500/10">
+            <p class="text-cyan-100 font-mono text-sm uppercase tracking-tighter">STATUS: ENROLLED</p>
+            <p class="text-cyan-300 text-[10px] font-mono mt-4 leading-relaxed uppercase tracking-widest">
+              We look forward to your presence at Vel Tech CyberCatalyst 2026. See you soon!!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/success.js"></script>
+</body>
+
+</html>
